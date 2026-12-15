@@ -6,6 +6,25 @@ const { menu } = site
 const dishes = [...menu.featured, ...menu.additional]
 ---
 
+<!-- Lift shadow detail and balance the tungsten light without clipping the porcelain. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="food-day" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 .174 .317 .452 .58 .708 .824 .926 1" />
+        <feFuncG type="table" tableValues="0 .202 .371 .53 .678 .807 .91 .97 1" />
+        <feFuncB type="table" tableValues="0 .305 .535 .704 .832 .918 .965 .99 1" />
+      </feComponentTransfer>
+    </filter>
+    <filter id="food-evening" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent=".84" />
+        <feFuncG type="gamma" amplitude="1.06" exponent=".79" />
+        <feFuncB type="gamma" amplitude="1.13" exponent=".73" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
 <section class="menu shell" id="kitchen" aria-labelledby="menu-title">
   <div class:list={['section-heading', { 'kitchen-art': home }]} data-reveal>
     <h2 id="menu-title">{home ? <Lettering text={menu.heading} /> : menu.heading}</h2>

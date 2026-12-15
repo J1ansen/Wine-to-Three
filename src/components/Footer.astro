@@ -27,7 +27,7 @@ const action = currentPath === '/menu/'
           <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
         ))}
         <a href="/events/#contact">Contact us</a>
-        <a href={site.orderUrl}>Order online <span aria-hidden="true">↗</span></a>
+        <a data-order href={site.orderUrl}>Order online <span aria-hidden="true">↗</span></a>
       </nav>
       <div>
         <h3>Visit us</h3>

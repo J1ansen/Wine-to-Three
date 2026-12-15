@@ -8,14 +8,18 @@ const { document } = site.menu
 const pdf = '/assets/' + document.pdf
 ---
 
-<BaseLayout title="Menu" description="View the Wine to Three restaurant menu, with prices for appetizers, entrées, noodles and fried rice.">
+<BaseLayout title="Menu" description="Explore coffee and dinner at Wine to Three, with prices for appetizers, entrées, noodles and fried rice.">
   <section class="menu-document shell" aria-labelledby="document-title">
     <div class="content-header">
       <div class="menu-title-row">
         <h1 class="page-title" id="document-title">Menu</h1>
-        <a class="text-link" href="#kitchen">Featured dishes <span aria-hidden="true">↓</span></a>
+        <nav aria-label="Menu sections">
+          <a class="text-link" href="#coffee">Coffee menu <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#kitchen">Featured dishes <span aria-hidden="true">↓</span></a>
+        </nav>
       </div>
     </div>
+    <h2 class="section-label kicker">Dinner &amp; coffee</h2>
     <div class="menu-layout">
       <MenuList />
       <div class="printed-menu">
@@ -48,6 +52,11 @@ const pdf = '/assets/' + document.pdf
 </script>
 
 <style>
+  .content-header { margin-bottom: 24px; }
+  .section-label { margin-bottom: 16px; }
+  .menu-title-row { flex-wrap: wrap; }
+  nav { display:flex; gap:clamp(15px,2vw,32px); flex-wrap:wrap; }
+  nav a:first-child { color:var(--accent); }
   .menu-sheet:not(:focus-visible) { outline: 1px solid #54391644; outline-offset: -8px; }
   .plating img { width: 100%; height: auto; aspect-ratio: 1.62; object-fit: cover; }
   .plating figcaption {

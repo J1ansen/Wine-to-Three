@@ -3,8 +3,8 @@ import sections from '../data/printed-menu.json'
 ---
 
 <div class="menu-list">
-  {sections.map(({ title, note, items, photo }) => (
-    <details name="menu-category">
+  {sections.map(({ id, title, note, items, photo }) => (
+    <details id={id} name="menu-category">
       <summary>{title}<span aria-hidden="true"></span></summary>
       <img class="mini-photo" loading="lazy" src={'/assets/' + photo.src} alt={photo.caption} width="680" height="327" />
       {note && <p class="note">{note}</p>}

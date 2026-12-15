@@ -11,11 +11,10 @@
       { "name": "Spicy Cumin Lamb Burger", "detail": "Rou Jia Mo", "price": "$9" },
       { "name": "Scallion Pancake", "detail": "Chicken / Beef / Vegetable", "price": "$10" },
       { "name": "Pan-Fried / Steamed Dumplings", "options": [
-        ["Chicken / Veg", "$10"], ["Beef / Beef & Shrimp", "$11"]
+        ["Chicken / Veg", "$10"], ["Beef / Shrimp & Chicken", "$11"]
       ] },
       { "name": "Spicy Chicken Wings", "price": "$11" },
       { "name": "Beef Soup Dumplings", "price": "$11.99" },
-      { "name": "Spicy Beef Soup Dumplings", "price": "$11.99" },
       { "name": "Black Truffle Chicken Soup Dumplings", "price": "$12.99" }
     ]
   },
@@ -65,6 +64,23 @@
     "items": [
       { "name": "Stir-Fried Noodles", "detail": "Chicken / Shrimp / Beef / Vegetable", "price": "$16" },
       { "name": "Fried Rice", "options": [["Veg", "$14"], ["Chicken", "$15"], ["Beef / Shrimp", "$16"]] }
+    ]
+  },
+  {
+    "id": "coffee",
+    "title": "Coffee Menu",
+    "photo": { "src": "coffee-counter.webp", "caption": "The coffee counter at Wine to Three" },
+    "items": [
+      {"name": "Drip", "price": "$4.00"},
+      {"name": "Americano", "price": "$4.25"},
+      {"name": "Cold Brew", "price": "$5.50"},
+      {"name": "Espresso", "price": "$4.00"},
+      {"name": "Cortado", "price": "$4.75"},
+      {"name": "Cappuccino", "price": "$5.25"},
+      {"name": "Latte", "price": "$5.50"},
+      {"name": "Matcha Latte", "price": "$6.25"},
+      {"name": "Hot Chocolate", "price": "$5.00"},
+      {"name": "Extras", "options": [["Size up", "+$0.50"], ["Alternative milk", "+$0.75"], ["Add a double", "+$1.50"], ["Make it iced", "+$0.50"], ["Flavors", "+$0.50"]]}
     ]
   }
 ]

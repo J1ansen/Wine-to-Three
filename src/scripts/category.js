@@ -57,3 +57,13 @@ list.querySelectorAll('details').forEach(section => {
     }
   })
 })
+
+const coffee = list.querySelector('#coffee')
+function openCoffee() {
+  if (location.hash === '#coffee') coffee.open = true
+}
+window.addEventListener('hashchange', openCoffee)
+document.querySelector('a[href="#coffee"]').addEventListener('click', () => {
+  coffee.open = true
+})
+openCoffee()

@@ -111,11 +111,14 @@ test('the text menu includes every category, dish and price, with the printed in
       if (item.price) prices.push(item.price)
       else for (const [label, price] of item.options) {
         assert.ok(text.includes(label))
-        prices.push(price)
+        prices.push(price.replace(/^\+/, ""))
       }
     }
   }
   assert.deepEqual(text.match(/\$[\d.]+/g), prices)
+  assert.match(text, /Coffee Menu Drip \$4\.00/)
+  assert.match(text, /Matcha Latte \$6\.25/)
+  assert.match(text, /Flavors \+\$0\.50/)
   assert.match(text, /Mapo Tofu \$16 Listed with ground beef/)
   assert.doesNotMatch(text, /vegetarian/i)
 })

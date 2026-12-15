@@ -81,6 +81,10 @@
       "description": "From the storefront on Flushing Avenue, step inside to the window seats, coffee counter and dining room. The team serves a lamb sandwich, dumplings, noodles and dishes to share."
     }
   },
+  "delivery": [
+    { "name": "DoorDash", "url": "https://www.doordash.com/store/53320965?src=yp&pickup=true" },
+    { "name": "Uber Eats", "url": "https://www.ubereats.com/store/wine-to-three/TaqrQilNSOaOWXgSTYfjVw" }
+  ],
   "orderUrl": "https://order.online/store/-53320965?hideModal=true",
   "visit": {
     "hours": [

@@ -14,7 +14,7 @@
 }
 
 :root {
-  --cream: #f5efdf;
+  --cream: #faf7ef;
   --paper: #f9f5e9;
   --mint: #8fd3bc;
   --pine: #18372f;
@@ -45,12 +45,12 @@
   color-scheme: dark;
   --paper: #1b1714;
   --home-background: #221a16;
-  --ink: #f5efdf;
-  --muted: #d0baa5;
+  --ink: #faf7ef;
+  --muted: #d4c9bd;
   --line: #796451;
-  --accent: #e9bc80;
+  --accent: #a6e1cc;
   --action-background: var(--accent);
-  --action-ink: #271c14;
+  --action-ink: #122b22;
   --action-hover: var(--cream);
   --band-background: #30211a;
   --band-ink: var(--accent);
@@ -58,6 +58,12 @@
   --story-accent: var(--accent);
 }
 
+[data-period='evening'] .hero h1 em { color: #e6c398; }
+[data-period='evening'] .ink { color: var(--accent); }
+.table-detail img { filter: brightness(1.16) saturate(.82); }
+:root { --food-light: url("#food-day"); }
+:root[data-period='evening'] { --food-light: url("#food-evening"); }
+.plating img, .mini-photo, .dish img { filter: var(--food-light); }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 img, video { display: block; max-width: 100%; }
@@ -203,7 +209,7 @@ html[data-smart-nav] section[id]:target { scroll-margin-top: var(--header-height
   min-width: 0;
 }
 
-.hero-room img { filter: brightness(1.065); position: absolute; inset: 0; object-position: center 48%; }
+.hero-room img { filter: brightness(1.18) saturate(.79); position: absolute; inset: 0; object-position: center 48%; }
 .hero-room img[aria-hidden='true'] { opacity: 0; }
 .day-photo img:first-child { object-position: 72% 50%; filter: brightness(1.22) contrast(.94); }
 .day-photo img:last-child { object-position: 40% center; }
@@ -224,10 +230,10 @@ html[data-smart-nav] section[id]:target { scroll-margin-top: var(--header-height
   inset: 0;
   pointer-events: none;
   mix-blend-mode: screen;
-  background: radial-gradient(ellipse at 45% 18%, #ffb35927, transparent 64%);
+  background: radial-gradient(ellipse at 45% 18%, #dbfff912, transparent 64%);
 }
 [data-period='day'] .hero-room::after {
-  background: linear-gradient(105deg, transparent 40%, #fff7d029 71%, transparent 87%);
+  background: linear-gradient(105deg, transparent 40%, #f5ffff24 71%, transparent 87%);
 }
 .table-detail {
   position: absolute;
@@ -517,7 +523,6 @@ h2 { font-size: clamp(2.75rem, 5.6vw, 6rem); line-height: .98; letter-spacing: -
 .dish-photo { overflow: hidden; background: #291a12; }
 .dish-photo, .dish-text { aspect-ratio: 3 / 2; }
 .dish img {
-  filter: brightness(1.07);
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -731,7 +736,7 @@ h2 { font-size: clamp(2.75rem, 5.6vw, 6rem); line-height: .98; letter-spacing: -
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .dish img { transition: transform 680ms var(--ease-out), filter 440ms ease; }
-  .dish:hover img { transform: scale(1.045); filter: brightness(1.13); }
+  .dish:hover img { transform: scale(1.045); filter: var(--food-light) brightness(1.035); }
 }
 
 @keyframes pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

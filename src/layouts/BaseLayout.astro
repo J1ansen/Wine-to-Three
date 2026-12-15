@@ -1,6 +1,7 @@
 ---
 import site from '../data/site.json'
 import '../styles/global.css'
+import Order from '../components/Order.astro'
 import Footer from '../components/Footer.astro'
 const { brand } = site
 const { title, description = brand.description } = Astro.props
@@ -87,7 +88,7 @@ const navigation = [
         {navigation.map(({ label, href }) => (
           <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
         ))}
-        <a class="order" href={site.orderUrl}>Order online <span aria-hidden="true">↗</span></a>
+        <a class="order" data-order href={site.orderUrl}>Order online <span aria-hidden="true">↗</span></a>
       </nav>
       <fieldset class="mood" hidden>
         <legend class="sr-only">Dining room appearance</legend>
@@ -105,5 +106,6 @@ const navigation = [
       <slot />
     </main>
     <Footer {navigation} {currentPath} />
+    <Order />
   </body>
 </html>

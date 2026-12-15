@@ -1,0 +1,104 @@
+---
+import site from '../data/site.json'
+const { brand, hero, visit } = site
+const galleries = [
+  { id: 'daylight', period: 'day', label: 'Daylight photographs', photos: hero.daylight },
+  { id: 'supper', period: 'evening', label: 'Dinner photographs', photos: hero.supper },
+]
+---
+
+<section class="hero" aria-labelledby="site-title">
+  <div class="hero-media">
+    <div class="hero-room">
+      {galleries.map(({ id, period, photos }) => (
+        <div class={period + '-photo'} id={id + '-photos'}>
+          {photos.map((photo, index) => (
+            <img src={index === 0 && period === 'evening' ? '/assets/' + photo.src : undefined}
+              data-src={index || period === 'day' ? '/assets/' + photo.src : undefined} alt={photo.alt} aria-hidden={index !== 0 ? 'true' : 'false'}
+              fetchpriority={index ? 'low' : period === 'evening' ? 'high' : 'auto'} />
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="table-detail" aria-hidden="true">
+      <img data-src={'/assets/' + hero.daylight[1].src} alt="" fetchpriority="low" />
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p class="kicker">{brand.positioning}</p>
+    <h1 id="site-title">
+      <span data-hero-heading>{hero.evening.heading}</span>{' '}
+      <em><span data-hero-emphasis>{hero.evening.emphasis}</span>
+        <svg class="ink" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M2 22Q125 -7 295 10 Q300 12 287 13" />
+          <path pathLength="1" opacity=".68" d="M48 22Q139 8 255 15" />
+        </svg>
+      </em>
+    </h1>
+    <p class="hero-intro">{hero.evening.description}</p>
+    <div class="hero-links">
+      <a class="button" href="/menu/">Explore the menu <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/visit/">Plan your visit</a>
+    </div>
+  </div>
+</section>
+<div class="address-band">
+  <a href="/visit/">
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <path d="M8 19C6.6 17 1 11.6 1 8a7 7 0 0 1 14 0c0 3.6-5.6 9-7 11Z" />
+      <circle cx="8" cy="8" r="2.5" />
+    </svg>
+    {visit.street}<span>, {visit.city}</span>
+  </a>
+  {galleries.map(({ id, label, photos }) => (
+    <div class={'hero-controls ' + id + '-controls'} role="group" aria-label={label} hidden>
+      <span class="photo-count" aria-live="polite" aria-atomic="true">
+        <span class="current">01</span>
+        <span class="ruler" aria-hidden="true" style={'--steps:' + photos.length}></span>
+        <span class="sr-only"> of </span>
+        <span>{String(photos.length).padStart(2, '0')}</span>
+      </span>
+      <button type="button" aria-label="Previous photo" aria-controls={id + '-photos'}>←</button>
+      <button type="button" aria-label="Next photo" aria-controls={id + '-photos'}>→</button>
+    </div>
+  ))}
+</div>
+<script>
+  for (const controls of document.querySelectorAll<HTMLElement>('.hero-controls')) {
+    const [prev, next] = controls.querySelectorAll('button')
+    const gallery = document.getElementById(prev.getAttribute('aria-controls')!)!
+    const photos = gallery.querySelectorAll('img')
+    if (photos.length < 2) continue
+    const counter = controls.querySelector('.current')!
+    const ruler = controls.querySelector<HTMLElement>('.ruler')!
+    let current = 0
+    function loadPhoto(index: number) {
+      const image = photos[(index + photos.length) % photos.length]
+      if (image.dataset.src) {
+        image.src = image.dataset.src
+        delete image.dataset.src
+      }
+      return image
+    }
+    for (const [button, step] of [[prev, -1], [next, 1]] as const) {
+      button.addEventListener('pointerenter', () => loadPhoto(current + step))
+      button.addEventListener('focus', () => loadPhoto(current + step))
+    }
+    async function selectPhoto(index: number) {
+      current = (index + photos.length) % photos.length
+      const selected = current
+      const image = loadPhoto(selected)
+      if (image.complete && !image.naturalWidth) image.src = image.src
+      if (!image.complete) {
+        try { await image.decode() } catch { return }
+      }
+      if (current !== selected || !image.naturalWidth) return
+      photos.forEach((photo, i) => photo.setAttribute('aria-hidden', String(i !== current)))
+      counter.textContent = String(current + 1).padStart(2, '0')
+      ruler.style.setProperty('--photo-index', String(current))
+    }
+    prev.addEventListener('click', () => selectPhoto(current - 1))
+    next.addEventListener('click', () => selectPhoto(current + 1))
+    controls.hidden = false
+  }
+</script>

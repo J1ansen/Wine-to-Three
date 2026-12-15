@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Hero from '../components/Hero.astro'
+import Menu from '../components/Menu.astro'
+---
+
+<BaseLayout>
+  <Hero />
+  <Menu home />
+</BaseLayout>
+
+<script>
+  const oldRoutes: Record<string, string> = {
+    '#events': '/events/',
+    '#find-us': '/visit/',
+    '#menu': '/menu/',
+    '#our-family': '/our-family/',
+    '#visit': '/visit/',
+  }
+  
+  const oldRoute = oldRoutes[location.hash]
+  if (oldRoute) {
+    location.replace(oldRoute + location.search)
+  }
+</script>

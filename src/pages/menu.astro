@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import MenuList from '../components/MenuList.astro'
+import MenuReader from '../components/MenuReader.astro'
+import Menu from '../components/Menu.astro'
+import site from '../data/site.json'
+const { document } = site.menu
+const pdf = '/assets/' + document.pdf
+---
+
+<BaseLayout title="Menu" description="View the Wine to Three restaurant menu, with prices for appetizers, entrées, noodles and fried rice.">
+  <section class="menu-document shell" aria-labelledby="document-title">
+    <div class="content-header">
+      <div class="menu-title-row">
+        <h1 class="page-title" id="document-title">Menu</h1>
+        <a class="text-link" href="#kitchen">Featured dishes <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="menu-layout">
+      <MenuList />
+      <div class="printed-menu">
+        <div class="document-actions">
+          <button type="button" class="button" data-read-menu aria-haspopup="dialog" aria-controls="reader" hidden>
+            Enlarge menu <span aria-hidden="true">＋</span>
+          </button>
+          <a class="text-link" href={pdf}>Open menu PDF</a>
+          <a class="text-link" href={pdf} download>Download PDF</a>
+        </div>
+        <figure class="plating" hidden>
+          <img alt="" width="1200" height="740" />
+          <figcaption>
+            <span></span>
+            <button type="button">Printed menu <span aria-hidden="true">↗</span></button>
+          </figcaption>
+        </figure>
+        <a class="menu-sheet" href={pdf} aria-label="Open the full Wine to Three menu PDF">
+          <img src={'/assets/' + document.preview} alt={document.alt} width={document.width} height={document.height} />
+        </a>
+      </div>
+    </div>
+  </section>
+  <MenuReader />
+  <Menu />
+</BaseLayout>
+
+<script>
+  import '../scripts/category.js'
+</script>
+
+<style>
+  .menu-sheet:not(:focus-visible) { outline: 1px solid #54391644; outline-offset: -8px; }
+  .plating img { width: 100%; height: auto; aspect-ratio: 1.62; object-fit: cover; }
+  .plating figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 15px;
+    gap: 12px;
+    font: italic 400 1.4rem/1.3 var(--reading);
+    color: var(--accent);
+  }
+  .plating button {
+    font: 600 .9rem var(--body);
+    background: none;
+    padding: 7px 0;
+    color: inherit;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (min-width: 920px) {
+    .printed-menu { position: sticky; top: calc(var(--header-height, 76px) + 20px); }
+    .plating:not([hidden]) + .menu-sheet { display: none; }
+  }
+  @media (max-width: 919px) { .plating { display: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .plating:not([hidden]) figcaption { animation: reveal-in 590ms 140ms var(--ease-out) backwards; }
+  }
+</style>

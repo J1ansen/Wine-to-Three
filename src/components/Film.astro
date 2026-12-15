@@ -1,0 +1,55 @@
+---
+import site from '../data/site.json'
+const { film } = site.family
+const filmUrl = '/assets/' + film.src
+---
+
+<figure class="film">
+  <video controls muted playsinline loop preload="none" poster={'/assets/' + film.poster}
+    aria-label={film.label} aria-describedby="film-description" width="1280" height="720">
+    <source src={filmUrl} type="video/mp4" />
+    <p><a href={filmUrl}>Open the short film</a></p>
+  </video>
+  <figcaption class="sr-only" id="film-description">{film.description}</figcaption>
+</figure>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.film video')!
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  let visible = false
+  let auto = !reduce.matches
+  let pausedByPage = false
+
+  function updateFilm() {
+    if (!visible || document.hidden) {
+      if (!video.paused) {
+        pausedByPage = true
+        video.pause()
+      }
+    } else if (auto && video.paused && video.muted) {
+      video.play().catch(() => { auto = false })
+    }
+  }
+  // User pauses and sound choices take precedence over automatic playback.
+  video.addEventListener('pause', () => {
+    if (!pausedByPage) auto = false
+    pausedByPage = false
+  })
+  video.addEventListener('volumechange', () => { if (!video.muted) auto = false })
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .25
+    updateFilm()
+  }, { threshold: .25 }).observe(video)
+  document.addEventListener('visibilitychange', updateFilm)
+  reduce.addEventListener('change', () => {
+    if (reduce.matches && auto) {
+      auto = false
+      video.pause()
+    }
+  })
+</script>
+
+<style>
+  .film { min-width: 0; background: #120f0c; align-self: center; }
+  video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; filter: brightness(1.085); }
+</style>

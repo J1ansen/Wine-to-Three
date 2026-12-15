@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+playwright-report/
+test-results/
+
+output/playwright/
+.vercel
+.env*
+
+.DS_Store

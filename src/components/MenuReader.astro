@@ -1,0 +1,106 @@
+---
+import site from '../data/site.json'
+const { preview, pdf, alt, width, height } = site.menu.document
+---
+
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="toolbar">
+    <h2 id="reader-title">Menu</h2>
+    <a href={'/assets/' + pdf} download>Download PDF</a>
+    <button type="button" data-close aria-label="Close menu viewer" autofocus>×</button>
+  </div>
+  <div class="viewport" tabindex="0" role="region" aria-label="Zoomable menu">
+    <img id="menu-image" src={'/assets/' + preview} {alt} {width} {height} draggable="false" />
+  </div>
+  <div class="reading">
+    <div class="columns" role="group" aria-label="Jump to menu column">
+      <button type="button" data-column="left" aria-controls="menu-image">← Left column</button>
+      <button type="button" data-column="right" aria-controls="menu-image">Right column →</button>
+    </div>
+    <div class="tools">
+      <button type="button" data-minus aria-label="Zoom out">−</button>
+      <output aria-live="polite">100%</output>
+      <button type="button" data-plus aria-label="Zoom in">+</button>
+      <button type="button" data-fit>Fit width</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  import '../scripts/reader.js'
+</script>
+<style>
+  :global(html:has(#reader[open])) { overflow: hidden; }
+  :global(a.menu-sheet[aria-haspopup]) { cursor: zoom-in; }
+  #reader {
+    margin: auto;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  #reader[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  .toolbar, .tools { display: flex; align-items: center; gap: 12px; padding: 8px var(--gutter); }
+  h2 { font-size: 2rem; margin-right: auto; }
+  .toolbar a { font-size: .9rem; }
+  button {
+    background: transparent;
+    color: inherit;
+    border: 1px solid var(--line);
+    min-width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .45; cursor: default; }
+  [data-close] { border: 0; font-size: 2rem; }
+  [data-fit] { font-size: .94rem; padding-inline: 12px; }
+  .tools { justify-content: center; }
+  output { text-align: center; width: 5ch; font-variant-numeric: tabular-nums; }
+  .columns { display: none; }
+  @media (max-width: 900px) {
+    .columns { display: flex; border-block: 1px solid var(--line); }
+    .columns button {
+      flex: 1;
+      font-size: .9rem;
+      font-weight: 600;
+      border: 0;
+      color: var(--accent);
+      outline-offset: -4px;
+    }
+    .columns button + button { border-left: 1px solid var(--line); }
+    .columns button:hover { background: var(--home-background); }
+  }
+  @media (max-height: 510px) {
+    .reading { display: flex; align-items: center; justify-content: space-evenly; flex-wrap: wrap; }
+    .toolbar, .tools { padding: 2px 8px; gap: 6px; }
+    .columns { border: none; }
+    .columns button { flex: none; padding-inline: 10px; }
+  }
+  @media (max-width: 360px) {
+    .tools { padding-inline: 6px; gap: 6px; }
+  }
+  .viewport {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: none;
+    background: var(--home-background);
+    display: flex;
+    outline-offset: -3px;
+  }
+  .viewport img {
+    margin: auto;
+    flex: none;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    user-select: none;
+    cursor: grab;
+  }
+  .viewport img:active { cursor: grabbing; }
+</style>

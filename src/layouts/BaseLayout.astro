@@ -1,0 +1,109 @@
+---
+import site from '../data/site.json'
+import '../styles/global.css'
+import Footer from '../components/Footer.astro'
+const { brand } = site
+const { title, description = brand.description } = Astro.props
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/')
+const pageTitle = title ? title + ' | ' + brand.name : brand.pageTitle
+const pageUrl = new URL(currentPath, Astro.site)
+const slug = currentPath.split('/')[1] || 'home'
+const shareImage = new URL('/assets/share-' + slug + '.jpg', Astro.site)
+const { visit } = site
+const restaurant = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: brand.name,
+  description: brand.description,
+  url: Astro.site,
+  telephone: visit.phone,
+  email: visit.email,
+  openingHoursSpecification: visit.hours.filter(row => row.opens).map(row => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: row.days,
+    opens: row.opens,
+    closes: row.closes,
+  })),
+  hasMap: visit.maps,
+  servesCuisine: 'Chinese',
+  hasMenu: new URL('/menu/', Astro.site),
+  image: [site.hero.supper[0].src, visit.photo.src].map(file => new URL('/assets/' + file, Astro.site)),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: visit.street,
+    addressLocality: visit.city,
+    addressRegion: visit.state,
+    addressCountry: 'US',
+  },
+}
+const navigation = [
+  { label: 'Menu', href: '/menu/' },
+  { label: 'Our Family', href: '/our-family/' },
+  { label: 'Events', href: '/events/' },
+  { label: 'Visit', href: '/visit/' },
+]
+---
+
+<!doctype html>
+<html lang="en" data-period="evening">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#221a16" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('wine-to-three-period') === 'day') {
+          document.documentElement.dataset.period = 'day'
+        }
+      } catch { /* Keep Evening when storage is unavailable. */ }
+    </script>
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl.href} />
+    <meta property="og:image" content={shareImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle + ' · ' + visit.street + ', ' + visit.city} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={shareImage.href} />
+    {currentPath === '/' && <script type="application/ld+json" is:inline set:html={JSON.stringify(restaurant).replace(/</g, '\\u003c')} />}
+    <script>
+      import '../scripts/site.js'
+      import '../scripts/motion.js'
+      import '../scripts/navigation.js'
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label={brand.name + ', home'}>{brand.name}</a>
+      <nav aria-label="Main">
+        {navigation.map(({ label, href }) => (
+          <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+        ))}
+        <a class="order" href={site.orderUrl}>Order online <span aria-hidden="true">↗</span></a>
+      </nav>
+      <fieldset class="mood" hidden>
+        <legend class="sr-only">Dining room appearance</legend>
+        <label>
+          <input type="radio" name="mood" id="day" value="day" />
+          <span><span class="mood-icon" aria-hidden="true">☀︎</span>Daylight</span>
+        </label>
+        <label>
+          <input type="radio" name="mood" id="evening" value="evening" checked />
+          <span><span class="mood-icon" aria-hidden="true">☾</span>Evening</span>
+        </label>
+      </fieldset>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer {navigation} {currentPath} />
+  </body>
+</html>

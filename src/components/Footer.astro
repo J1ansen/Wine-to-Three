@@ -1,0 +1,198 @@
+---
+import site from '../data/site.json'
+import { directionsUrl } from '../data/directions.js'
+
+interface Props {
+  navigation: { label: string; href: string }[]
+  currentPath: string
+}
+
+const { navigation, currentPath } = Astro.props
+const { brand, visit } = site
+const action = currentPath === '/menu/'
+  ? { href: '/visit/', label: 'Plan your visit' }
+  : { href: '/menu/', label: 'View the menu' }
+---
+
+<footer class="site-footer" id="closing">
+  <div class="shell">
+    <div class="footer-info">
+      <div>
+        <h2>Come share<br /> <em>our table.</em></h2>
+        <a class="menu-go" href={action.href}>{action.label} <span aria-hidden="true">→</span></a>
+      </div>
+      <nav aria-label="Footer">
+        <h3>Explore</h3>
+        {navigation.map(({ label, href }) => (
+          <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+        ))}
+        <a href="/events/#contact">Contact us</a>
+        <a href={site.orderUrl}>Order online <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div>
+        <h3>Visit us</h3>
+        <address>{visit.street}<br />{visit.city}, {visit.state}</address>
+        <p class="transit"><b>{visit.transit.line}</b> {visit.transit.station}</p>
+        <a class="route" href={'tel:+1' + visit.phone.replace(/\D/g, '')}>{visit.phone}</a><br />
+        <a class="route" href={directionsUrl}>Get directions <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a class="footer-name" href="/" aria-label={brand.name + ', home'}>{brand.name}</a>
+    <div class="footer-base">
+      <span>© {new Date().getFullYear()} {brand.name}</span>
+      <span class="city">{visit.city}, New York</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --foil: #a6ddc7;
+    --rule: color-mix(in srgb, var(--foil) 34%, transparent);
+    background: var(--story-background);
+    color: var(--cream);
+    overflow: clip;
+  }
+  :global([data-period='evening']) .site-footer { --foil: var(--accent); }
+  .shell { padding-top: clamp(44px, 5vw, 84px); }
+  .footer-info {
+    display: grid;
+    grid-template-columns: 1.52fr .76fr 1fr;
+    gap: 6vw;
+  }
+  h2 { font: 400 clamp(46px, 5vw, 76px)/.99 var(--display); letter-spacing: -.05em; }
+  h2 em, .route { color: var(--foil); }
+  .menu-go {
+    display: inline-flex;
+    gap: 34px;
+    align-items: center;
+    padding: 12px 22px;
+    margin-top: 26px;
+    color: #2b211b;
+    background: var(--foil);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .menu-go:hover { background: var(--cream); }
+  .menu-go span { font: 23px/1 var(--display); }
+  .footer-info > :not(:first-child) {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+  h3 {
+    font: 600 12px/1.4 var(--body);
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: var(--foil);
+    margin: 0 0 14px;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: .28em;
+    width: fit-content;
+    padding: 6px 0;
+    font: 400 clamp(1.25rem, 1.82vw, 1.5rem)/1.18 var(--reading);
+    letter-spacing: -.015em;
+    text-decoration: none;
+  }
+  nav a span { font: .72em/1 var(--body); color: var(--foil); }
+  nav a[aria-current] { font-style: italic; color: var(--foil); text-decoration: underline; text-decoration-thickness: 1px; }
+  nav a:hover, .footer-base a:hover { text-decoration: underline; }
+  address { font: 24px/1.28 var(--display); letter-spacing: -.02em; }
+  .transit { margin: 14px 0 0; font-size: 15px; }
+  .transit b {
+    display: inline-grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border: 1px solid;
+    border-radius: 50%;
+    font-size: 12px;
+    margin-right: 5px;
+  }
+  .route { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; }
+  .route span { display: inline-block; }
+  .footer-name:focus-visible { outline-offset: -3px; }
+  .footer-name {
+    position: relative;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--foil);
+    font: italic min(14.4vw, 207px)/1 var(--display);
+    letter-spacing: -.057em;
+    padding: min(4.6vw, 66px) 0 min(3.7vw, 54px);
+  }
+  .footer-name::before, .footer-name::after {
+    content: "";
+    background: var(--foil);
+    mask: url('/assets/lattice.svg') center / contain no-repeat;
+    position: absolute;
+    width: min(17vw, 245px);
+    aspect-ratio: 1;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .21;
+    pointer-events: none;
+  }
+  .footer-name::before { left: max(-16vw, -230px); }
+  .footer-name::after { right: max(-16vw, -230px); }
+  .footer-base {
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 12px 0;
+    gap: 10px;
+  }
+  .footer-base a { display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+  @media (max-width: 960px) {
+    .footer-info { grid-template-columns: 1.35fr .72fr 1fr; gap: 3vw; }
+    address { font-size: 21px; }
+  }
+  @media (max-width: 700px) {
+    .shell { padding-inline: 6vw; }
+    .footer-info { grid-template-columns: .9fr 1.25fr; gap: 32px 12px; }
+    .footer-info > div:first-child { grid-column: 1/-1; }
+    h3 { margin-bottom: 12px; }
+    nav a { font-size: clamp(1.1rem, 5vw, 1.3rem); min-height: 44px; }
+    .transit { font-size: 14px; }
+    .footer-name { padding: 32px 0 26px; }
+    .footer-name::before, .footer-name::after { top: 56%; }
+    .footer-base { font-size: 12px; }
+    .city { display: none; }
+    address { font-size: clamp(17px, 5.2vw, 21px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-go span, .route span, .footer-base a span { transition: transform 250ms var(--ease-out); }
+    .route:hover span { transform: translate(2px, -2px); }
+    .footer-base a:hover span { transform: translateY(-3px); }
+    :global([data-theme-changed]) :is(.footer-name, h2 em, h3, .route, .menu-go) {
+      transition: color 640ms ease, background-color 640ms ease;
+    }
+    .menu-go:hover span { transform: translateX(5px); }
+    nav a {
+      background: linear-gradient(var(--foil), var(--foil)) left calc(100% - 4px) / 0 1px no-repeat;
+      transition: background-size 280ms var(--ease-out);
+    }
+    nav a:hover { text-decoration: none; background-size: 100% 1px; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 701px) {
+    @supports (animation-timeline: view()) {
+      .footer-name::before, .footer-name::after {
+        animation: drift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+    }
+  }
+  @keyframes drift {
+    from { transform: translateY(-42%); }
+    to { transform: translateY(-52%); }
+  }
+</style>

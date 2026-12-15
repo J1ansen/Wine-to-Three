@@ -1,0 +1,43 @@
+---
+import site from '../data/site.json'
+import Lettering from './Lettering.astro'
+const { home = false } = Astro.props
+const { menu } = site
+const dishes = [...menu.featured, ...menu.additional]
+---
+
+<section class="menu shell" id="kitchen" aria-labelledby="menu-title">
+  <div class:list={['section-heading', { 'kitchen-art': home }]} data-reveal>
+    <h2 id="menu-title">{home ? <Lettering text={menu.heading} /> : menu.heading}</h2>
+    <p>{menu.description}</p>
+  </div>
+  <div class="kitchen-carousel">
+    {home && <a class="text-link kitchen-more" href="/menu/"><span class="menu-label">View full menu</span> <span aria-hidden="true">→</span></a>}
+    <div class="kitchen-controls" hidden>
+      <button type="button" aria-label="Previous dish" aria-controls="kitchen-dishes" aria-disabled="true" data-kitchen-previous>
+        <span aria-hidden="true">←</span>
+      </button>
+      <button type="button" aria-label="Next dish" aria-controls="kitchen-dishes" data-kitchen-next>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <ul class="kitchen-track" id="kitchen-dishes" role="list" aria-label="Featured dishes" tabindex="0" data-reveal>
+      {dishes.map(({ name, photo }) => (
+        <li class="dish">
+          <figure class:list={{ 'dish-text': !photo }}>
+            {photo && (
+              <div class="dish-photo">
+                <img src={'/assets/' + photo.src} alt={photo.alt} loading="lazy" decoding="async" fetchpriority="low" width={photo.width} height={photo.height} />
+              </div>
+            )}
+            <figcaption>{name}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import '../scripts/kitchen.js'
+</script>

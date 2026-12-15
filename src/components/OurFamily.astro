@@ -1,0 +1,106 @@
+---
+import site from '../data/site.json'
+import Film from './Film.astro'
+
+const { family, brand } = site
+const { table, handoff } = family
+---
+
+<section class="family shell" aria-labelledby="family-title">
+  <div class="letter">
+    <p class="kicker section-label">Our family</p>
+    <h1 class="page-title" id="family-title">{family.heading[0]}<br /><em>{family.heading[1]}</em></h1>
+    <p class="opening">{family.story.replace(brand.name, brand.name.replaceAll(' ', '\u00a0'))}</p>
+    <p class="prose invitation">{family.invitation}</p>
+    <a class="editorial-link" href="/menu/">Explore the menu <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="portraits" data-reveal>
+    <img class="table" src={'/assets/' + table.src} alt={table.alt} width={table.width} height={table.height} fetchpriority="high" />
+    <img class="handoff" src={'/assets/' + handoff.src} alt={handoff.alt} width="1280" height="720" />
+  </div>
+</section>
+<section class="inside" aria-labelledby="film-title">
+  <div class="inside-grid shell">
+    <div class="story-copy" data-reveal>
+      <h2 id="film-title">Inside<br /><em>{brand.name}</em></h2>
+      <a class="editorial-link" href="/visit/">Plan your visit <span aria-hidden="true">→</span></a>
+    </div>
+    <Film />
+  </div>
+</section>
+
+<style>
+  .family, .inside-grid {
+    display: grid;
+    align-items: center;
+    gap: clamp(36px, 7vw, 114px);
+    padding-block: clamp(48px, 5.5vw, 92px);
+  }
+  .family { grid-template-columns: 1fr .85fr; }
+  .letter { grid-area: 1 / 2; }
+  h1 { font-size: clamp(58px, 7.5vw, 112px); margin: 22px 0 26px; }
+  em { color: var(--accent); }
+  .opening {
+    font: 400 clamp(1.4375rem, 1.96vw, 1.8125rem)/1.4 var(--reading);
+    letter-spacing: -.012em;
+    max-width: 32ch;
+    text-wrap: balance;
+  }
+  .invitation { color: var(--muted); max-width: 40ch; margin-top: 16px; }
+  .editorial-link { margin-top: 18px; }
+  .portraits { position: relative; padding: 0 0 6% 15%; }
+  .table, .handoff { filter: brightness(1.09); width: 100%; height: auto; object-fit: cover; }
+  .table { aspect-ratio: 4/5; object-position: 50% 63%; }
+  .handoff {
+    position: absolute;
+    inset: auto auto 0 0;
+    width: 57%;
+    border: clamp(5px, .55vw, 9px) solid var(--paper);
+    aspect-ratio: 1.53;
+    filter: brightness(.96);
+    object-position: 28% center;
+  }
+  .portraits::after {
+    content: "";
+    position: absolute;
+    right: -.8%;
+    bottom: -.5%;
+    height: 16%;
+    aspect-ratio: 1;
+    mask: url('/assets/lattice.svg') center / contain no-repeat;
+    background: var(--accent);
+    opacity: .45;
+  }
+  .inside { background: var(--home-background); }
+  .inside-grid { grid-template-columns: .8fr 1.4fr; }
+  .story-copy::before {
+    content: "";
+    display: block;
+    width: 88px;
+    height: 62px;
+    margin-bottom: 22px;
+    mask: url('/assets/noodles.svg') center/contain no-repeat;
+    background: var(--accent);
+  }
+  h2 { font-size: clamp(42px, 4.6vw, 74px); }
+  @media (max-width: 800px) {
+    .family, .inside-grid { grid-template-columns: 1fr; gap: 26px; padding-block: 40px; }
+    .letter { grid-area: auto; max-width: 36rem; }
+    .opening, .invitation { max-width: none; }
+    .portraits { width: min(100%, 540px); justify-self: center; }
+    .table { aspect-ratio: 1/1.04; }
+    .story-copy::before { display: none; }
+    h1 { margin: 16px 0 20px; font-size: clamp(50px, 15vw, 80px); }
+    .editorial-link { margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portraits.has-entered .table { animation: table-arrive 760ms var(--ease-out) backwards; }
+    .portraits.has-entered .handoff { animation: reveal-in 590ms 280ms var(--ease-out) backwards; }
+    :global([data-theme-changed]) .handoff { transition: border-color 640ms ease; }
+    :global([data-theme-changed]) .inside { transition: background-color 640ms ease; }
+  }
+  @keyframes table-arrive {
+    from { clip-path: inset(0 0 0 98%); opacity: .45; }
+    to { clip-path: inset(0); opacity: 1; }
+  }
+</style>

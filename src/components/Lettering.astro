@@ -1,0 +1,65 @@
+---
+interface Props { text: string }
+const { text } = Astro.props
+// Original monoline lettering, drawn on a 40-unit cap height with a 30-unit x-height.
+const glyphs: Record<string, [number, string]> = {
+  E: [29, 'M0 0H29 M25 19H16Q0 19 0 35V40H29'],
+  F: [28, 'M0 0H28 M24 19H14Q0 19 0 33V40'],
+  a: [24, 'M1 17C4 7 24 6 24 20V40 M17 22C7 22 0 25 0 32C0 42 16 43 23 34'],
+  c: [23, 'M23 17C19 7 0 6 0 23V28C0 43 19 43 23 33'],
+  e: [23, 'M0 20C1 6 22 6 23 20H0 M0 27C0 43 19 43 22 33'],
+  g: [24, 'M24 10V39C24 54 5 54 2 46 M24 23C24 6 0 6 0 23V27C0 43 24 43 24 27'],
+  h: [23, 'M0 0V40 M0 21C0 7 23 6 23 21V40'],
+  i: [1, 'M0 0V5 M0 10V40'],
+  k: [23, 'M0 0V40 M22 10L1 26 M10 20L23 40'],
+  m: [40, 'M0 10V40 M0 21C0 7 20 7 20 21V40 M20 21C20 7 40 7 40 21V40'],
+  n: [23, 'M0 10V40 M0 21C0 7 23 6 23 21V40'],
+  o: [24, 'M0 23C0 6 24 6 24 23V27C24 44 0 44 0 27Z'],
+  r: [22, 'M0 10V40 M0 21C0 8 19 6 22 18'],
+  s: [22, 'M21 17C19 7 1 8 1 17C1 26 22 22 22 32C22 42 3 43 0 32'],
+  t: [14, 'M0 6V30Q0 40 13 40 M0 11H14'],
+  v: [25, 'M0 10L12.5 40L25 10'],
+  '&': [31, 'M31 40L8 13C-2 0 22 -6 22 6C22 16 0 17 0 29C0 43 20 46 29 19'],
+  '.': [2, 'M1 36V40'],
+  ' ': [12, ''],
+}
+const groups = text.split(/(?<=&) /)
+const supported = [...text].every(letter => glyphs[letter])
+const lines = supported ? groups.map(group => {
+  let x = 2
+  const paths = [...group].map(letter => {
+    const [width, d] = glyphs[letter]
+    const offset = x
+    x += width + 16
+    return { d, offset }
+  })
+  return { paths, width: x - 14 }
+}) : []
+---
+{supported ? (
+  <span class="lettering">
+    <span class="sr-only">{text}</span>
+    {lines.map(({ paths, width }, row) => (
+      <svg aria-hidden="true" viewBox={'0 0 ' + width + ' 56'} style={'width:' + width / 56 + 'em'} fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+        {paths.map(({ d, offset }, i) => d && <path pathLength="1" style={'--delay:' + (row * 115 + i * 23) + 'ms'} transform={'translate(' + offset + ' 3)'} d={d} />)}
+      </svg>
+    ))}
+  </span>
+) : text}
+
+<style>
+  .lettering { display: flex; flex-direction: column; gap: .14em; font-size: clamp(26px, 4vw, 58px); }
+  svg { max-width: 100%; height: auto; display: block; }
+  :global(#menu-title) .lettering { align-items: center; }
+  :global(#events-title) .lettering { font-size: clamp(30px, 3.8vw, 54px); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.has-entered) .lettering path {
+      stroke-dasharray: 1;
+      animation: trace 820ms var(--delay) ease-out backwards;
+    }
+  }
+  @keyframes trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+</style>

@@ -1,0 +1,110 @@
+{
+  "brand": {
+    "name": "Wine to Three",
+    "positioning": "Family-owned modern Chinese bistro",
+    "pageTitle": "Wine to Three | Modern Chinese Bistro in Brooklyn",
+    "description": "Wine to Three is a family-owned modern Chinese bistro at 1043 Flushing Avenue in Brooklyn. Join us for coffee, brunch and Chinese favorites."
+  },
+  "hero": {
+    "heading": "A table for",
+    "emphasis": "the whole day.",
+    "description": "Coffee, brunch, and Chinese cooking on Flushing Avenue.",
+    "evening": {
+      "heading": "Stay a little",
+      "emphasis": "longer.",
+      "description": "Dumplings and noodles to share at a candlelit table."
+    },
+    "daylight": [
+      { "src": "day-room.webp", "alt": "Sunlight through the plants beside the window counter at Wine to Three" },
+      { "src": "day-table.webp", "alt": "A wooden table set with noodles, dumplings and small plates" },
+      { "src": "storefront-daylight.webp", "alt": "Wine to Three's brick storefront on Flushing Avenue in daylight" }
+    ],
+    "supper": [
+      { "src": "night-supper.webp", "alt": "Dumplings, noodles and a lamb sandwich under a warm pendant light" },
+      { "src": "night-dumplings.webp", "alt": "Sliced scallion pancake rolls beside a bamboo steamer and a bowl of noodles" },
+      { "src": "night-overhead.webp", "alt": "An overhead view of a shared dinner with beef noodles, dumplings and scallion pancake rolls" }
+    ]
+  },
+  "menu": {
+    "document": {
+      "pdf": "wine-to-three-menu.pdf",
+      "preview": "wine-to-three-menu.webp",
+      "alt": "Wine to Three menu with appetizers, main entrees, tofu and vegetable dishes, house noodles, and fried rice.",
+      "width": 2600,
+      "height": 2023
+    },
+    "heading": "From the kitchen.",
+    "description": "House favorites to order for the table.",
+    "featured": [
+      {
+        "name": "Beef Noodle Soup",
+        "photo": { "src": "beef-noodles.webp", "alt": "Beef noodle soup with greens in a ceramic bowl", "width": 1200, "height": 800 }
+      },
+      {
+        "name": "Spinach Pan-Fried Dumplings",
+        "photo": { "src": "spinach-dumplings.webp", "alt": "Golden pan-fried dumplings with a side of dipping sauce", "width": 1200, "height": 800 }
+      },
+      {
+        "name": "Black Truffle Chicken Soup Dumplings",
+        "photo": { "src": "soup-dumplings.webp", "alt": "Soup dumplings in an open bamboo steamer with dipping sauce", "width": 1200, "height": 800 }
+      }
+    ],
+    "additional": [
+      {
+        "name": "Cumin Lamb Sandwich",
+        "photo": { "src": "cumin-lamb.webp", "alt": "Cumin lamb sandwich on a ceramic plate", "width": 1200, "height": 800 }
+      },
+      {
+        "name": "Scallion Pancake Roll",
+        "photo": { "src": "scallion-pancake-roll.webp", "alt": "Scallion pancake roll slices on a rectangular plate", "width": 1200, "height": 800 }
+      },
+      {
+        "name": "Sichuan Spicy Diced Chicken",
+        "photo": { "src": "sichuan-spicy-chicken.webp", "alt": "Golden pieces of chicken tossed with dried red chilies", "width": 1200, "height": 800 }
+      },
+      {
+        "name": "Mapo Tofu",
+        "photo": { "src": "mapo-tofu.webp", "alt": "Cubes of tofu in red chili sauce in a white bowl", "width": 1199, "height": 800 }
+      }
+    ]
+  },
+  "family": {
+    "heading": ["A place at", "our table."],
+    "story": "Elle Li and her family opened Wine to Three on Flushing Avenue in November 2026.",
+    "invitation": "Join us for coffee at the window counter or share dumplings and noodles at the table.",
+    "handoff": { "src": "handoff.webp", "alt": "Hands serving a plate of scallion pancake rolls at the counter" },
+    "table": { "src": "at-table.webp", "alt": "Beef noodles and scallion pancake rolls beside a bamboo steamer", "width": 1025, "height": 1535 },
+    "film": {
+      "src": "bistro-tour.mp4",
+      "poster": "tour-poster.webp",
+      "label": "Inside Wine to Three, a 40-second film with music",
+      "description": "From the storefront on Flushing Avenue, step inside to the window seats, coffee counter and dining room. The team serves a lamb sandwich, dumplings, noodles and dishes to share."
+    }
+  },
+  "orderUrl": "https://order.online/store/-53320965?hideModal=true",
+  "visit": {
+    "hours": [
+      { "days": ["Monday"], "opens": null, "closes": null },
+      { "days": ["Tuesday","Wednesday","Thursday"], "opens": "11:00", "closes": "22:00" },
+      { "days": ["Friday","Saturday"], "opens": "11:00", "closes": "23:00" },
+      { "days": ["Sunday"], "opens": "11:00", "closes": "22:00" }
+    ],
+    "phone": "(347) 294-0944",
+    "email": "winetothree.brooklyn@gmail.com",
+    "maps": "https://www.google.com/maps?cid=938392708371706156",
+    "interiors": [
+      { "label": "Window seats", "src": "window-seats.webp", "alt": "Stools beside a window lined with potted plants" },
+      { "label": "Coffee counter", "src": "coffee-counter.webp", "alt": "The coffee counter and espresso machine against wood shelves" },
+      { "label": "Dining room", "src": "dining-room.webp", "alt": "Candlelit tables along the banquette" },
+      { "label": "Corner table", "src": "corner-table.webp", "alt": "A small table beside a painted street scene" }
+    ],
+    "heading": ["Find us on", "Flushing Ave."],
+    "street": "1043 Flushing Ave",
+    "city": "Brooklyn",
+    "state": "NY",
+    "transit": { "station": "Morgan Avenue", "line": "L" },
+    "serviceNote": "Coffee and soft drinks are available. Ask us about future evening bar service.",
+    "streetView": { "src": "storefront-daylight.webp", "alt": "The entrance and black storefront seen along Flushing Avenue", "width": 1279, "height": 960 },
+    "photo": { "src": "flushing-ave.webp", "alt": "The Wine to Three storefront on Flushing Avenue in Brooklyn", "width": 1320, "height": 880 }
+  }
+}

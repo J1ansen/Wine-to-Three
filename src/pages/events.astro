@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Film from '../components/Film.astro'
+import Contact from '../components/Contact.astro'
+import site from '../data/site.json'
+const { visit } = site
+---
+
+<BaseLayout title="Events & Contact" description="Step inside Wine to Three on Flushing Avenue, plan a group visit or contact our family in Brooklyn.">
+  <section id="events" aria-labelledby="events-title">
+    <Film />
+    <div id="find-us">
+      <p class="section-label kicker">Events &amp; gatherings</p>
+      <h1 id="events-title">{visit.heading[0]}<br /><em>{visit.heading[1]}</em></h1>
+      <address>{visit.street},<br /><span>{visit.city}, {visit.state}</span></address>
+      <a class="button" href="/visit/">Plan your visit</a>
+      <a class="editorial-link" href="#contact">Contact us <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  <Contact />
+</BaseLayout>
+
+<style>
+  #events { display: grid; grid-template-columns: 3fr 1fr; background: var(--home-background); }
+  #find-us { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 3vw 2.1vw; }
+  #find-us::before { width: 56%; right: -20%; bottom: -10%; }
+  h1 { font-size: clamp(35px, 3.55vw, 82px); line-height: 1; letter-spacing: -.06em; margin-block: 1.6vw 1.2vw; }
+  address { font: 400 clamp(18px, 1.45vw, 28px)/1.32 var(--reading); max-width: 19ch; text-wrap: balance; }
+  .button { margin: 1.9vw 0 14px; }
+  .editorial-link { font: italic 1.23rem var(--reading); }
+  .kicker { font-size: clamp(.63rem, .78vw, .86rem); letter-spacing: .11em; }
+  @media (max-width: 940px) {
+    #events { grid-template-columns: 1fr; }
+    #find-us { padding: 32px var(--gutter); }
+    #find-us::before { width: 200px; top: -38px; right: -68px; }
+    h1 { margin: 20px 0 14px; font-size: clamp(45px, 11vw, 66px); }
+    address { max-width: none; font-size: 20px; }
+    address br { display: none; }
+    address br + span { margin-left: .2em; }
+    .button { margin-top: 22px; }
+  }
+</style>

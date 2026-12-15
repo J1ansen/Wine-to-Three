@@ -1,0 +1,190 @@
+---
+import site from '../data/site.json'
+import { address, directionsUrl } from '../data/directions.js'
+import Facade from './Facade.astro'
+const { visit } = site
+const views = [
+  { ...visit.photo, label: 'Front door' },
+  { ...visit.streetView, label: 'Along the avenue' },
+  ...visit.interiors.map(photo => ({...photo, width: 1280, height: 720})),
+]
+function time(value: string) {
+  const [hour, minute] = value.split(':').map(Number)
+  return (hour % 12 || 12) + (minute ? ':' + String(minute).padStart(2, '0') : '') + (hour < 12 ? ' AM' : ' PM')
+}
+const mapQuery = encodeURIComponent(site.brand.name + ', ' + address)
+---
+
+<section class="arrival shell" id="visit" aria-labelledby="visit-title">
+  <div class="arrival-copy">
+    <p class="kicker section-label">Visit · {visit.city}, {visit.state}</p>
+    <h1 class="page-title" id="visit-title">{visit.heading[0]}<br /><em>{visit.heading[1]}</em></h1>
+    <address id="street-address">{address}</address>
+    <p class="train">
+      <span class="line">{visit.transit.line}</span>
+      <span>train to {visit.transit.station}</span>
+    </p>
+    <a class="phone" href={'tel:+1' + visit.phone.replace(/\D/g, '')}>{visit.phone}</a>
+    <div class="hours">
+      <h2 class="kicker">Opening hours</h2>
+      <dl>
+        {visit.hours.map(({ days, opens, closes }) => (
+          <div>
+            <dt>{days.length > 1 ? days[0] + ' – ' + days.at(-1) : days[0]}</dt>
+            <dd>{opens && closes ? time(opens) + ' – ' + time(closes) : 'Closed'}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="actions">
+      <a class="button" href={directionsUrl}>Get directions <span aria-hidden="true">↗</span></a>
+      <button class="copy" type="button" hidden>
+        <svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <rect x="6" y="5" width="10" height="12" rx="1" /><path d="M3 13H1V1H11V3" />
+        </svg>
+        <span>Copy address</span>
+      </button>
+    </div>
+    <p class="copy-feedback" role="status"></p>
+  </div>
+  <figure class="streetscape" data-reveal>
+    <div class="views" id="views">
+      {views.map((photo, index) => (
+        <img src={index ? undefined : '/assets/' + photo.src} data-src={index ? '/assets/' + photo.src : undefined}
+          alt={photo.alt} width={photo.width} height={photo.height} aria-hidden={index ? 'true' : 'false'} />
+      ))}
+    </div>
+    <div class="angles" role="group" aria-label="Bistro photos" hidden>
+      {views.map(({ label, src }, i) => (
+        <button aria-pressed={String(i === 0)} aria-controls="views" type="button" style={'--index:' + i}>
+          <img src={'/assets/thumb-' + src} width="256" height="164" loading="lazy" alt="" />
+          {label}
+        </button>
+      ))}
+    </div>
+    <p class="view-feedback" role="status"></p>
+  </figure>
+</section>
+<section class="location shell" aria-label="Google Maps">
+  <iframe title="Wine to Three at 1043 Flushing Avenue, Brooklyn" loading="lazy"
+    src={'https://www.google.com/maps?q=' + mapQuery + '&z=16&hl=en&output=embed'}
+    allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <a class="editorial-link" href={visit.maps} target="_blank" rel="noopener">Open in Google Maps ↗</a>
+</section>
+<section class="guide shell" aria-labelledby="guide-title">
+  <div class="drawing" data-reveal><Facade /></div>
+  <div data-reveal>
+    <h2 id="guide-title">At the bistro</h2>
+    <p class="prose">{visit.serviceNote}</p>
+    <a class="editorial-link" href="/events/#contact">Contact us <span aria-hidden="true">→</span></a>
+    <a class="email" href={'mailto:' + visit.email}>{visit.email}</a>
+  </div>
+</section>
+<script>
+  import '../scripts/visit.js'
+</script>
+<style>
+  .phone { margin-top: 12px; }
+  .hours { margin-top: 26px; max-width: 400px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .hours h2 { font: 600 .76rem/1.3 var(--body); letter-spacing: .15em; color: var(--accent); }
+  dl { margin: 12px 0 0; font: 400 1.15rem/1.55 var(--reading); }
+  dl div { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  @media (max-width: 380px) { dl { font-size: 1rem; } }
+  .email, .phone { color: var(--accent); width: fit-content; display: block; overflow-wrap: anywhere; max-width: 100%; }
+  .location { padding-bottom: 32px; }
+  iframe { display: block; width: 100%; height: clamp(320px, 34vw, 500px); border: 1px solid var(--line); background: var(--home-background); color-scheme: light; }
+  .arrival, .guide {
+    display: grid;
+    align-items: center;
+    gap: clamp(32px, 5vw, 84px);
+    padding-block: clamp(48px, 5.5vw, 90px);
+  }
+  .arrival > *, .guide > * { min-width: 0; }
+  .arrival { grid-template-columns: 38fr 62fr; column-gap: clamp(28px, 3.5vw, 54px); }
+  h1 { margin: 22px 0 28px; font-size: clamp(50px, 6vw, 93px); }
+  em, .line, .copy { color: var(--accent); }
+  address { font: italic clamp(21px, 2vw, 30px)/1.32 Baskerville, Georgia, serif; user-select: all; }
+  .train, .actions, .copy { display: flex; align-items: center; }
+  .train { gap: 9px; margin-top: 16px; color: var(--muted); }
+  .line { display: grid; place-items: center; border: 1px solid; border-radius: 50%; width: 25px; height: 25px; font: 600 14px var(--body); }
+  .actions { flex-wrap: wrap; gap: 6px clamp(14px, 2vw, 30px); margin-top: 30px; }
+  .button { gap: 14px; }
+  button { background: none; padding: 0; min-height: 44px; border: 0; font-size: .92rem; font-weight: 600; color: inherit; cursor: pointer; }
+  .copy { gap: 8px; }
+  .copy:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .copy-feedback, .view-feedback { color: var(--muted); font-size: .92rem; }
+  .copy-feedback:not(:empty) { margin-top: 12px; }
+  .views { position: relative; overflow: hidden; aspect-ratio: 1.66; background: var(--home-background); touch-action: pan-y pinch-zoom; }
+  .views img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.09); pointer-events: none; }
+  .views img:first-child { transform: scale(1.28); transform-origin: 56% 29%; object-position: 55% 50%; }
+  .views img:nth-child(2) { object-position: 43% 50%; }
+  .views img:nth-child(3) { filter: brightness(1.25); }
+  .views img[aria-hidden="true"] { opacity: 0; }
+  .views img[aria-hidden="false"] { z-index: 1; }
+  .angles {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(104px, 1fr));
+    gap: clamp(8px, .85vw, 14px);
+    padding-top: 11px;
+    overflow: auto hidden;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+  }
+  .angles button {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    align-items: center;
+    position: relative;
+    min-width: 0;
+    padding-bottom: 10px;
+    scroll-snap-align: start;
+    box-shadow: inset 0 -1px var(--line);
+    color: var(--muted);
+    font: 400 clamp(.94rem, 1.18vw, 1.18rem)/1.2 var(--reading);
+    white-space: nowrap;
+  }
+  .angles img { width: 100%; height: auto; filter: saturate(.55); opacity: .68; }
+  .angles button::after { content: ''; position: absolute; bottom: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); }
+  .angles button:focus-visible { outline-offset: -2px; }
+  .angles button[aria-pressed="true"] { font-style: italic; }
+  .angles button[aria-pressed="true"]::after { transform: scaleX(1); }
+  .angles button:is([aria-pressed="true"],:hover) { color: var(--accent); }
+  .angles button:is([aria-pressed="true"],:hover) img { opacity: 1; filter: none; }
+  @media (max-width: 1240px) {
+    .angles { grid-template-columns: repeat(6, minmax(86px, 1fr)); gap: 8px; }
+    .angles button { font-size: clamp(13px, 1.22vw, 15px); }
+  }
+  @media (max-width: 700px) {
+    .angles { grid-template-columns: repeat(6, 105px); gap: 10px; }
+    .angles button { font-size: .94rem; }
+  }
+  .guide { grid-template-columns: 1fr 1.16fr; border-top: 1px solid var(--line); padding-block: clamp(38px, 4.3vw, 68px); }
+  .drawing { width: min(92%, 310px); justify-self: center; }
+  h2 { font-size: clamp(40px, 4.2vw, 67px); font-style: italic; letter-spacing: -.045em; }
+  .guide .prose { color: var(--muted); max-width: 40ch; margin: 18px 0 8px; }
+  @media (max-width: 800px) {
+    .arrival { grid-template-columns: 1fr; padding-block: 36px; gap: 28px; }
+    h1 { font-size: clamp(46px, 13.5vw, 80px); margin: 16px 0 20px; }
+    .train { margin-top: 12px; }
+    .actions { margin-top: 20px; }
+    .guide { gap: 22px; }
+  }
+  @media (max-width: 580px) {
+    .guide { grid-template-columns: 1fr; }
+    .drawing { width: min(66%, 212px); }
+  }
+  @media (max-width: 365px) {
+    .button { padding-inline: 12px; gap: 6px; }
+    .copy { gap: 5px; }
+    .copy, .button { font-size: .86rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .angles button::after { transition: transform .4s var(--ease-out); }
+    .angles img { transition: opacity .45s, filter .45s; }
+    .has-entered .angles button { animation: reveal-in 590ms calc(140ms + var(--index) * 55ms) var(--ease-out) backwards; }
+    .button span { transition: translate 240ms ease-out; }
+    .button:hover span { translate: 2px -2px; }
+  }
+</style>

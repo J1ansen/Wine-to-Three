@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" fill="none" stroke="black" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+  <circle r="57"/><circle r="52"/><path id="quarter" d="M-36 -36H-13V-22H-29V-29H-21 M-6 -51V-16L0 -10L6 -16V-51 M13 -50V-43H29 M13 -36H36V-13H22V-29H29V-21 M13 -36V-13H36 M-13 -36V-13H-36 M-13 -13L-6 -6"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/><path d="M0 -10L10 0L0 10L-10 0Z"/>
+</svg>

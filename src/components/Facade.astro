@@ -1,0 +1,41 @@
+---
+import site from '../data/site.json'
+---
+<svg viewBox="0 0 360 241" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <g class="outline" stroke-width="1.45">
+    <path d="M6 232H354M17 230V86H343V230M17 63V9H343V63M13 65H347V69H13ZM13 85H347V89H13Z"/>
+    <path d="M17 69V85M343 69V85M21 112H109V126H21ZM187 112H273V126H187ZM109 127H187V141H109Z"/>
+    <path d="M26 127V196H105V127M190 127V196H268V127M115 142V229H181V142M111 233V229H185V233M106 237H190"/>
+    <path d="M285 231V155A24 24 0 0 1 333 155V231M291 231V156A18 18 0 0 1 327 156V231M283 155H335"/>
+  </g>
+  <g class="details">
+    {[48,125,202,279].map(x => (
+      <g transform={'translate('+x+' 11)'}>
+        <path d="M0 41V0H33V41ZM3 38V3H30V38ZM3 19H30M-3 43H36M19 13L25 7M21 15L25 11"/>
+      </g>
+    ))}
+    {[28,111,194,277].map(x => (
+      <path transform={'translate('+x+' 0)'} d="M0 65V58q0-9 7-9q5 0 5 5l5 7H7l5-7M10 62q2 3 4 0"/>
+    ))}
+    <path d="M47 94H103V106H47ZM127 94H167V106H127ZM191 94H247V106H191Z"/>
+    {[31,194].map(x => (
+      <g transform={'translate('+x+' 132)'}>
+        <path d="M0 0H69V60H0ZM6 3H63V57H6ZM6 30H63M6 33H63M-7 67H76M21 24L34 11M27 25L34 18M47 50L54 43"/>
+      </g>
+    ))}
+    <path d="M120 228V147H175V228M164 147V228M126 152H158V214H126ZM126 186H158M125 191h-3v13h3M142 175l9-9M145 178l6-6M295 161h28v63h-28ZM302 184l10-10M305 187l6-6"/>
+    <path d="M269 128q7-8 15-3M17 208H46M59 208H113M17 218H75M93 218H113M186 208H230M217 218H270M34 208v10M65 199v9M97 208v10M224 208v10M250 218v11" opacity=".62"/>
+    <circle cx="279" cy="141" r="12" fill="var(--paper)"/>
+    <path d="M273 142h12M275 139h8M276 145h6"/>
+  </g>
+  <text x="180" y="82" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="15">{site.brand.name}</text>
+</svg>
+<style>
+  svg { width: 100%; color: var(--accent); display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.has-entered) .outline { stroke-dasharray: 760; animation: draw 1.45s var(--ease-out) backwards; }
+    :global(.has-entered) .details { animation: detail .8s .28s ease-out backwards; }
+  }
+  @keyframes draw { from { stroke-dashoffset: 760; } to { stroke-dashoffset: 0; } }
+  @keyframes detail { from { opacity: 0; } to { opacity: 1; } }
+</style>
